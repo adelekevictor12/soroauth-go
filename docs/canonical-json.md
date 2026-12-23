@@ -144,26 +144,27 @@ matches `ErrDecodeLimit` with `errors.Is`.
 
 ## What depends on the canonical form
 
-The following artifacts are byte-pinned to the canonical form and break silently if
-the form changes without a schema-version bump:
+The following artifacts are byte-pinned to the canonical form and break silently
+if the form changes without a schema-version bump:
 
 - **Test fixtures** in `testdata/vectors/*.json` (`unsigned_entry_xdr`,
   `signed_entry_xdr`, `preimage_xdr`). `TestHostRulesDocumentMatchesCode` and
   `golden_test.go` assert byte equality.
 - **Fuzz corpus** in `testdata/fuzz/`. Each seed was produced by the library; a
-  form change makes those seeds parse as schema-version mismatches and masks real
-  bugs.
+  form change makes those seeds parse as schema-version mismatches and masks
+  real bugs.
 - **Cross-implementation parity tests** (`testdata/parity-rust/`,
-  `testdata/parity-js/`). The JS generator (`testdata/gen/gen.mjs`) uses the same
-  field ordering as the Go implementation; they are compared byte-for-byte in CI.
+  `testdata/parity-js/`). The JS generator (`testdata/gen/gen.mjs`) uses the
+  same field ordering as the Go implementation; they are compared byte-for-byte
+  in CI.
 - **Stored documents.** Any JSON blob persisted outside the library (a database,
-  a file, an on-chain data entry) and later decoded by this library must have been
-  produced under the same form rules.
+  a file, an on-chain data entry) and later decoded by this library must have
+  been produced under the same form rules.
 
 ## Breaking change rule
 
-A change to the canonical form is a breaking change. The following properties are
-load-bearing for all consumers listed above:
+A change to the canonical form is a breaking change. The following properties
+are load-bearing for all consumers listed above:
 
 - **Key ordering.** Map keys are emitted in struct field declaration order, not
   alphabetically. Reordering a struct's fields reorders the JSON keys.
