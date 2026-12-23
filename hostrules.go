@@ -167,7 +167,7 @@ var hostRules = []HostRule{
 	{
 		ID:      RuleAccountSignature,
 		Summary: "A signed classic-account node carries 1 to 20 {public_key, signature} maps with strictly ascending public keys.",
-		Source:  "soroban-env-host/src/builtin_contracts/account_contract.rs:25, 64-67 and 181-213 (read at soroban-env-host 30.0.1)",
+		Source:  "soroban-env-host/src/builtin_contracts/account_contract.rs:25 (MAX_ACCOUNT_SIGNATURES), 64-67 and 181-213 (read at soroban-env-host 30.0.1)",
 		Offline: true,
 	},
 	{
